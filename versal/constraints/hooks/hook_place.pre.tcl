@@ -118,8 +118,14 @@ add_cells_to_pblock -quiet [get_pblocks pblock_SLL0TOP] [get_cells -hier -regexp
 
 #---------------------------------------------------------------------------------------------
 # NoC pin: start place_design from the reference NoC solution for PSI 64
+# Use the pin of the running Vivado version (top_hpu_psi<PSI>_<version>.ncr) if it exists,
+# else the reference pin (top_hpu_psi<PSI>.ncr, made with Vivado 2026.1).
 #---------------------------------------------------------------------------------------------
-set noc_pin $::env(PROJECT_DIR)/versal/constraints/noc/top_hpu_psi${::ntt_psi}.ncr
+set noc_dir $::env(PROJECT_DIR)/versal/constraints/noc
+set noc_pin $noc_dir/top_hpu_psi${::ntt_psi}_[version -short].ncr
+if {![file exists $noc_pin]} {
+  set noc_pin $noc_dir/top_hpu_psi${::ntt_psi}.ncr
+}
 if {$::ntt_psi == 64} {
   if {[file exists $noc_pin]} {
       puts "INFO> NoC pin: loading $noc_pin"

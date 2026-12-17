@@ -148,7 +148,7 @@ proc create_hier_cell_clock_reset { parentCell nameHier } {
   set_property CONFIG.C_EXT_RST_WIDTH {1} $pl_psr
 
   # Create instance: usr_clk_wiz, and set properties
-  set usr_clk_wiz [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:1.0 usr_clk_wiz ]
+  set usr_clk_wiz [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:2.0 usr_clk_wiz ]
 
   # Note that the clock frequencies are not round : this avoid us some warnings
   #  > " requested frequency cannot be achieved for value [...]"
@@ -166,7 +166,7 @@ proc create_hier_cell_clock_reset { parentCell nameHier } {
   ] $usr_clk_wiz
 
   # Create instance: mhdma_clk_wiz, and set properties
-  set mhdma_clk_wiz [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:1.0 mhdma_clk_wiz ]
+  set mhdma_clk_wiz [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wizard:2.0 mhdma_clk_wiz ]
   # we need a stable freerun clock and a qsfp clock
   set mhdma_freq "${MHDMA_FREERUN_FREQ},${MHDMA_FREQ},${MRMAC_APB3_FREQ}"
   set_property -dict [list \
